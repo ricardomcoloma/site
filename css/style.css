@@ -62,7 +62,7 @@ header {
 footer {
     text-align: center;
     margin-top: 0px;
-    padding: 50px 0 25px;
+    padding: 5px 0 15px;
 }
 
 footer p {
@@ -86,7 +86,7 @@ footer .social a {
 
 
 footer .copy-right {
-    margin-top: 5px;
+    margin-top: 0px;
     color: #ffffff;
 }
 
@@ -241,7 +241,8 @@ body.light a {
         font-size: 4px;
     }
     }
-    */
+    */
+
 
 /* Laptops: body gif (SAMPLE.gif) at double its previous width (375px -> 750px) */
 @media (min-width: 992px) {
@@ -485,4 +486,10 @@ a.hl-orange:focus,
 
 .film-info.film-info-dark blockquote {
     border-left-color: #ffffff;
+}
+
+
+/* Homepage spacing: bring the sample GIF and social links closer to the navigation/content. */
+.home-page footer {
+    padding-top: 3px;
 }
