@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ES">
+<head>
+    <meta charset="utf-8">
+    <title>OdeA — Museum</title>
+    <meta name="description" content="Film museum">
+    <meta name="keywords" content="short films, animation, movies, films">
+    <meta name="author" content="ricardo martin coloma">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .museum-slideshow {
+            position: relative;
+            width: 100%;
+            max-width: 950px;
+            margin: 3rem auto 0;
+            text-align: center;
+        }
+
+        .museum-slide {
+            display: none;
+        }
+
+        .museum-slide.active {
+            display: block;
+        }
+
+        .museum-slide img {
+            display: block;
+            width: 100%;
+            max-width: 750px;
+            height: min(72vh, 850px);
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .museum-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateY(-50%);
+            padding: 0 0.5rem;
+            pointer-events: none;
+        }
+
+        .museum-controls button {
+            pointer-events: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .museum-controls button,
+        .museum-indicators button {
+            background: #000000;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 0.55rem 1rem;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .museum-controls button:hover,
+        .museum-controls button:focus,
+        .museum-indicators button:hover,
+        .museum-indicators button:focus,
+        .museum-indicators button.active {
+            background: #ffffff;
+            color: #000000;
+            outline: 2px solid #ffffff;
+        }
+
+        .museum-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .museum-indicators button {
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+        }
+
+        @media (max-width: 575px) {
+            .museum-slideshow {
+                margin-top: 2rem;
+            }
+
+            .museum-controls {
+                padding: 0 0.25rem;
+            }
+
+            .museum-controls button {
+                padding: 0.45rem 0.65rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <!-- banner -->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 d-none d-sm-block">
+                    <a href="index.html"><img class="img-responsive" src="img/banner.gif" alt="Banner"></a>
+                </div>
+                <div class="col-12 d-block d-sm-none">
+                    <a href="index.html"><img class="img-responsive" src="img/banner-small.gif" alt="Banner"></a>
+                </div>
+            </div>
+        </div>
+        <!-- banner end -->
+
+        <!-- after banner -->
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p id="entradilla"></p>
+                </div>
+            </div>
+        </div>
+        <!-- after banner end -->
+    </header>
+
+    <main>
+        <div class="event" id="event">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="default-heading clearfix">
+                            <h2 id="publicacion" style="float:left;">
+                                <a href="index.html">[work/ films]</a><span>&nbsp;+++</span>
+                            </h2>
+                            <h2 id="archivo" style="float:right">
+                                +++&nbsp;<a href="about.html" class="hl-blue">[about/ contact]</a><a href="museum.html" class="hl-yellow">[museum]</a>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-12">
+                        <div id="museumCarousel" class="museum-slideshow" aria-label="Movie poster slideshow">
+                            <div class="museum-slide active">
+                                <img src="POSTERBIG_BAG.jpg" alt="Big Bag movie poster">
+                            </div>
+                            <div class="museum-slide">
+                                <img src="POSTER_PROXIMA APERTURA.jpg" alt="Próxima Apertura movie poster">
+                            </div>
+                            <div class="museum-slide">
+                                <img src="POSTER_PATRIMONIO.jpg" alt="Patrimonio movie poster">
+                            </div>
+
+                            <div class="museum-controls">
+                                <button type="button" id="museumPrevious">Previous</button>
+                                <button type="button" id="museumNext">Next</button>
+                            </div>
+
+                            <div class="museum-indicators" aria-label="Choose a poster">
+                                <button type="button" class="active" data-slide="0" aria-label="Show Big Bag poster">1</button>
+                                <button type="button" data-slide="1" aria-label="Show Próxima Apertura poster">2</button>
+                                <button type="button" data-slide="2" aria-label="Show Patrimonio poster">3</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="social">
+                        <a href="https://www.imdb.com/es/name/nm6746383/" class="hl-yellow">imdb</a>
+                        <a href="https://www.instagram.com/lolavailasola" class="hl-blue">instagram</a>
+                    </div>
+                    <p class="copy-right"><br>ricardo martin coloma &copy; 2026</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery-3.5.1.slim.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const slideshow = document.getElementById('museumCarousel');
+            if (!slideshow) return;
+
+            const slides = Array.from(slideshow.querySelectorAll('.museum-slide'));
+            const indicators = Array.from(slideshow.querySelectorAll('.museum-indicators button'));
+            const previousButton = document.getElementById('museumPrevious');
+            const nextButton = document.getElementById('museumNext');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === currentSlide);
+                });
+
+                indicators.forEach((indicator, i) => {
+                    indicator.classList.toggle('active', i === currentSlide);
+                    if (i === currentSlide) {
+                        indicator.setAttribute('aria-current', 'true');
+                    } else {
+                        indicator.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            previousButton.addEventListener('click', function () {
+                showSlide(currentSlide - 1);
+            });
+
+            nextButton.addEventListener('click', function () {
+                showSlide(currentSlide + 1);
+            });
+
+            indicators.forEach((indicator) => {
+                indicator.addEventListener('click', function () {
+                    showSlide(Number(indicator.dataset.slide));
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

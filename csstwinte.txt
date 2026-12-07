@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&family=Manrope&family=Tajawal&display=swap');
+
+
+tw-story {
+font-family: 'M PLUS Rounded 1c', sans-serif;
+font-weight: 400;
+    background-color: #d8dbe2;
+    color: #577d9c;
+  	
+  	width: 100%;
+	margin: 0% auto;
+  
+	font-size: 1.5em;
+  }
+
+tw-passage {
+  }
+
+tw-link {
+font-family: 'M PLUS Rounded 1c', sans-serif;
+font-weight: 400;
+  color: #6498c2;
+  }
+
+tw-link:hover {
+  color: #FFFFFF
+  }
+
+@media only screen and (max-width: 600px) {
+	tw-story {
+		font-size: 1.2em;
+		width: 100%;
+	}
+}
+ 
