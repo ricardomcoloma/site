@@ -595,3 +595,15 @@ a.hl-orange:focus,
     -webkit-clip-path: inset(3px 0 0 0);
     clip-path: inset(3px 0 0 0);
 }
+
+
+/* Homepage list: years at the same size as the [films] / [bio] / [museum] bar text */
+#lista-autores .anio {
+    font-size: 20px;
+}
+
+@media (max-width: 575px) {
+    #lista-autores .anio {
+        font-size: 17px;
+    }
+}
