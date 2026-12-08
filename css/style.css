@@ -175,7 +175,9 @@ body.light a {
 #publicacion a {
     color: #000000;
     background-color: #ffffff;
-    padding: 0.25em 0.15em;
+    padding: 0 0.15em 0.1em;
+    -webkit-clip-path: inset(1px 0 0 0);
+    clip-path: inset(1px 0 0 0);
 }
 
 #archivo {
@@ -186,7 +188,9 @@ body.light a {
 #archivo a {
     color: #000000;
     background-color: #ffffff;
-    padding: 0.25em 0.15em;
+    padding: 0 0.15em 0.1em;
+    -webkit-clip-path: inset(1px 0 0 0);
+    clip-path: inset(1px 0 0 0);
 }
 
 
@@ -492,4 +496,102 @@ a.hl-orange:focus,
 /* Homepage spacing: bring the sample GIF and social links closer to the navigation/content. */
 .home-page footer {
     padding-top: 3px;
+}
+
+
+/* Homepage only: tighten the gap between the sample GIF and the IMDb/Instagram bar on phones. */
+@media (max-width: 575px) {
+    .home-page footer {
+        padding-top: 0;
+    }
+}
+
+
+/* Add a little breathing room between the navigation bar and the page content on all pages. */
+#lista-autores {
+    margin-top: 8px;
+}
+
+
+/* Homepage, phones only: one consistent vertical gap (18px) between
+   the sample GIF and the list above it, and between the GIF and the IMDb/Instagram line.
+   Matches the visible gap between the [films] bar and the first list line (2014 big bag). */
+@media (max-width: 575px) {
+    .home-page #lista-autores {
+        margin-bottom: 18px;
+    }
+
+    .home-page .mt-2 {
+        margin-top: 0 !important;
+    }
+
+    .home-page footer {
+        padding-top: 18px;
+    }
+}
+
+
+/* About/bio page: same visible gap under the [films] bar as on the home page
+   (bar -> first line of text). Desktop 10px, phones 8px of top padding in the text block. */
+.about-page .film-info {
+    padding-top: 10px;
+}
+
+@media (max-width: 575px) {
+    .about-page .film-info {
+        padding-top: 8px;
+    }
+}
+
+
+/* Homepage, laptops/tablets: same vertical gap (20px) between the list and the sample GIF,
+   and between the GIF and the IMDb/Instagram line. Matches the visible gap between
+   the [films] bar and the first list line (2014 big bag). */
+@media (min-width: 576px) {
+    .home-page #lista-autores {
+        margin-bottom: 20px;
+    }
+
+    .home-page .mt-2 {
+        margin-top: 0 !important;
+    }
+
+    .home-page footer {
+        padding-top: 20px;
+    }
+}
+
+
+/* Film pages (big bag, próxima apertura, patrimonio): same visible gap as on the home page
+   between the [films] bar and the video/image, and between the video/image and the first line of text.
+   Desktop: 18px above the media, 16px of top padding in the text block. Phones: 15px and 15px. */
+.film-page .mt-5 {
+    margin-top: 18px !important;
+}
+
+.film-page .mt-4 {
+    margin-top: 0 !important;
+}
+
+.film-page .film-info {
+    padding-top: 16px;
+}
+
+@media (max-width: 575px) {
+    .film-page .mt-5 {
+        margin-top: 15px !important;
+    }
+
+    .film-page .film-info {
+        padding-top: 15px;
+    }
+}
+
+
+/* Homepage list hover ([big bag], [próxima apertura], [patrimonio]): colored highlight 3px shorter at the top */
+#lista-autores a:hover,
+#lista-autores a:active,
+#lista-autores a:focus {
+    -webkit-clip-path: inset(3px 0 0 0);
+    clip-path: inset(3px 0 0 0);
 }
