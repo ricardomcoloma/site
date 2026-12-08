@@ -597,9 +597,11 @@ a.hl-orange:focus,
 }
 
 
-/* Homepage list: years at the same size as the [films] / [bio] / [museum] bar text */
+/* Homepage list: years at the same size as the [films] / [bio] / [museum] bar text,
+   sitting on the same baseline as the title letters. */
 #lista-autores .anio {
     font-size: 20px;
+    vertical-align: baseline;
 }
 
 @media (max-width: 575px) {
